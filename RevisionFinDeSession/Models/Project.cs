@@ -9,6 +9,10 @@ namespace RevisionFinDeSession.Models
         [DisplayName("Name")]
         public string Name { get; set; }
 
+<<<<<<< Updated upstream
         public List<MyTask>? MyTasks { get; set; }
+=======
+        public virtual List<MyTask>? Tasks { get; set; }
+>>>>>>> Stashed changes
     }
 }

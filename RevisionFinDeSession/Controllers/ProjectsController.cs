@@ -24,8 +24,17 @@ namespace RevisionFinDeSession.Controllers
         // GET: Projets
         public async Task<IActionResult> Index()
         {
-            // TODO: Utiliser le ViewModel ProjectVM pour afficher le nombre de tâches complétées et non complétées
-            return View(await _context.Projects.ToListAsync());
+            var projectsVM = await _context.Projects
+                .Include(p => p.Tasks)
+                .Select(p => new ProjectVM
+                {
+                    Project = p,
+                    NbCompletedTasks = p.Tasks.Count(t => t.CompletionDate != null),
+                    NbUncompletedTasks = p.Tasks.Count(t => t.CompletionDate == null)
+                })
+                .ToListAsync();
+
+            return View(projectsVM);
         }
 
         // GET: Projets/Create

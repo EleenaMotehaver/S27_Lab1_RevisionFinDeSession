@@ -9,19 +9,56 @@
         // TODO: Mettre la couleur de fond des lignes <tr> du tableau en gris plus ou moins foncé
         // #D3D3D3 pour les lignes impaires
         // #E4E4E4 pour les lignes paires
+                function updateRowColors() {
+            $("table tbody tr").each(function (index) {
+                if (index % 2 === 0) {
+                    $(this).css("background-color", "#E4E4E4");
+                } else {
+                    $(this).css("background-color", "#D3D3D3");
+                }
+            });
+        }
 
+        $(document).ready(function () {
+            updateRowColors();
+        });
 
 
         // TODO: Ajouter un appel AJAX de type get pour compléter une tâche lorsque l'on clique sur le bouton Complete
         // TODO: Il faut également retirer le bouton Complete et le remplacer par la date de complétion de la tâche
         // Note: La date de complétion doit être affichée en format court et en gras. La méthode toLocaleDateString() de la classe Date va être utile.
 
+                $(".btn-complete").on("click", function () {
+            var btn = $(this);
+            var taskId = btn.data("id");
 
+            $.ajax({
+                type: "POST",
+                url: "/MyTasks/Complete",
+                data: { id: taskId },
+                success: function (date) {
+                    btn.parent().html("<strong>" + date + "</strong>");
+                }
+            });
+        });
 
         // TODO: Ajouter un appel AJAX de type get pour effacer une tâche lorsque l'on clique sur le bouton Delete
         // Note: Il faut également retirer le <tr> de la table
         // Note: maintenant que l'on retire un élément, il faudrait mettre à jour notre alternance de couleur pour nos lignes!
+                $(".btn-delete").on("click", function () {
+            var btn = $(this);
+            var taskId = btn.data("id");
 
+            $.ajax({
+                type: "POST",
+                url: "/MyTasks/Delete",
+                data: { id: taskId },
+                success: function () {
+                    btn.closest("tr").remove();
+                    updateRowColors();
+                }
+            });
+        });
      
     </script>
 }

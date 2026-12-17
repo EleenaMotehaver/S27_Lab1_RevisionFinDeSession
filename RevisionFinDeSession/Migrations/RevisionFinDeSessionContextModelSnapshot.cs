@@ -31,6 +31,10 @@ namespace RevisionFinDeSession.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Comments")
+<<<<<<< Updated upstream
+=======
+                        .IsRequired()
+>>>>>>> Stashed changes
                         .HasMaxLength(1024)
                         .HasColumnType("nvarchar(1024)");
 
@@ -72,7 +76,11 @@ namespace RevisionFinDeSession.Migrations
             modelBuilder.Entity("RevisionFinDeSession.Models.MyTask", b =>
                 {
                     b.HasOne("RevisionFinDeSession.Models.Project", "Project")
+<<<<<<< Updated upstream
                         .WithMany("MyTasks")
+=======
+                        .WithMany("Tasks")
+>>>>>>> Stashed changes
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -82,7 +90,11 @@ namespace RevisionFinDeSession.Migrations
 
             modelBuilder.Entity("RevisionFinDeSession.Models.Project", b =>
                 {
+<<<<<<< Updated upstream
                     b.Navigation("MyTasks");
+=======
+                    b.Navigation("Tasks");
+>>>>>>> Stashed changes
                 });
 #pragma warning restore 612, 618
         }
